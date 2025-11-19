@@ -1,25 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import { database } from './config/firebase';
+import { ref, set } from 'firebase/database';
 
 function App() {
+  const testFirebase = () => {
+    set(ref(database, 'test'), {
+      message: 'Hello Firegey!',
+      timestamp: Date.now()
+    });
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Test Firebase</h1>
+      <button onClick={testFirebase}>Test Connection</button>
     </div>
   );
 }
-
 export default App;
