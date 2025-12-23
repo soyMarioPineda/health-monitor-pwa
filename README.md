@@ -1,70 +1,155 @@
-# Getting Started with Create React App
+---
+# ❤️ ALEMA — Sistema de Monitoreo para Adultos Mayores
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### Monitoreo continuo de Frecuencia Cardíaca y Saturación de Oxígeno con ESP32 + MAX30100
 
-## Available Scripts
+ALEMA es una aplicación web diseñada para monitorear en tiempo real la **frecuencia cardiaca (FC)** y la **oxigenación en sangre (SpO₂)** utilizando una pulsera inteligente basada en un **ESP32** y el sensor biométrico **MAX30100**.
 
-In the project directory, you can run:
+El sistema está orientado al cuidado de adultos mayores, ofreciendo alertas automáticas, registro histórico y envío de notificaciones a contactos de emergencia.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📌 Características principales
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 🩺 **Monitoreo en tiempo real**
 
-### `npm test`
+* Lecturas de **Frecuencia Cardíaca (bpm)**.
+* Lecturas de **Saturación de Oxígeno (%SpO₂)**.
+* Actualización instantánea desde la pulsera ESP32 vía WiFi/Firebase.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 🚨 **Estados automáticos de salud**
 
-### `npm run build`
+La app clasifica automáticamente las lecturas en:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* **Normal**
+* **Vigilancia**
+* **Crítico**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Los rangos están basados en parámetros clínicos:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* FC normal: **60–100 bpm**
+* SpO₂ normal: **≥95%**
 
-### `npm run eject`
+### 📧 **Alertas a contactos de emergencia**
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Cuando se detecta una condición anormal:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+* FC < 50 o > 140 bpm
+* SpO₂ < 90%
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+La aplicación envía automáticamente una **alerta por correo** a los contactos registrados.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 📊 **Historial de 24 horas**
 
-## Learn More
+Incluye:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+* Gráfica detallada de las últimas 24 h.
+* Máximo, mínimo y promedio de FC.
+* Registro detallado con fecha, FC y SpO₂.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 👤 **Gestión de contactos de emergencia**
 
-### Code Splitting
+* Agregar contactos.
+* Eliminar contactos.
+* Visualizar correo y datos guardados.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 🖥️ Capturas de la Interfaz
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 🔹 **Monitor en Tiempo Real**
 
-### Making a Progressive Web App
+Incluye estado, última actualización y lecturas actuales.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+ <img width="334" height="727" alt="image" src="https://github.com/user-attachments/assets/42641ab8-a3a0-4e86-8924-687c8c02a379" />
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 🔹 **Contactos de Emergencia**
 
-### Deployment
+Permite añadir contactos que recibirán alertas automáticas.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+ <img width="333" height="726" alt="image" src="https://github.com/user-attachments/assets/24c350c3-1f02-4966-b178-db1c39b6c013" />
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 🔹 **Historial de Lecturas (24h)**
+
+Gráfica interactiva con zonas Normal, Vigilancia y Crítico.
+
+<img width="332" height="725" alt="image" src="https://github.com/user-attachments/assets/04816e09-2c6c-4dbf-b411-7ac98199b878" />
+
+---
+
+## 🧩 Arquitectura del Proyecto
+
+```
+Pulsera ESP32 + MAX30100  →  Firebase Realtime Database →  PWA ALEMA  →  Alertas por Correo
+```
+
+* El **ESP32** envía lecturas usando WiFi.
+* **Firebase** actúa como backend en tiempo real.
+* La **PWA (React/Vite)** muestra los datos y gestiona estados.
+* **Cloud Functions / backend serverless** envía alertas por email.
+
+---
+
+## 🔧 Tecnologías utilizadas
+
+### Hardware
+
+* ESP32 DevKit
+* Sensor MAX30100 (FC + SpO₂)
+* Batería LiPo y pulsera impresa
+
+### Software / Frontend
+
+* React + Vite
+* TailwindCSS
+* Chart.js / Recharts
+* Firebase Hosting
+
+### Backend
+
+* Firebase Realtime Database
+* Firebase Cloud Functions (notificaciones por correo)
+
+---
+
+## 📦 Instalación y uso (Frontend)
+
+```bash
+# Clonar repositorio
+git clone https://github.com/tu-usuario/alema.git
+
+cd alema
+
+# Instalar dependencias
+npm install
+
+# Iniciar entorno de desarrollo
+npm run dev
+```
+
+Configura tu archivo `.env` con tus credenciales de Firebase.
+
+---
+
+## 🤖 Firmware del ESP32 (Resumen)
+
+El microcontrolador:
+
+* Lee FC y SpO₂ desde el MAX30100
+* Filtra ruido con algoritmos básicos
+* Envía lecturas a Firebase cada X segundos
+
+---
+
+## 📄 Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**.
+Puedes usarlo, modificarlo y adaptarlo libremente.
+
+
+
+
