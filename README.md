@@ -9,15 +9,15 @@ El sistema está orientado al cuidado de adultos mayores, ofreciendo alertas aut
 
 ---
 
-## 📌 Características principales
+##  Características principales
 
-### 🩺 **Monitoreo en tiempo real**
+###  **Monitoreo en tiempo real**
 
 * Lecturas de **Frecuencia Cardíaca (bpm)**.
 * Lecturas de **Saturación de Oxígeno (%SpO₂)**.
 * Actualización instantánea desde la pulsera ESP32 vía WiFi/Firebase.
 
-### 🚨 **Estados automáticos de salud**
+### **Estados automáticos de salud**
 
 La app clasifica automáticamente las lecturas en:
 
@@ -30,7 +30,7 @@ Los rangos están basados en parámetros clínicos:
 * FC normal: **60–100 bpm**
 * SpO₂ normal: **≥95%**
 
-### 📧 **Alertas a contactos de emergencia**
+###  **Alertas a contactos de emergencia**
 
 Cuando se detecta una condición anormal:
 
@@ -39,7 +39,7 @@ Cuando se detecta una condición anormal:
 
 La aplicación envía automáticamente una **alerta por correo** a los contactos registrados.
 
-### 📊 **Historial de 24 horas**
+###  **Historial de 24 horas**
 
 Incluye:
 
@@ -47,7 +47,7 @@ Incluye:
 * Máximo, mínimo y promedio de FC.
 * Registro detallado con fecha, FC y SpO₂.
 
-### 👤 **Gestión de contactos de emergencia**
+###  **Gestión de contactos de emergencia**
 
 * Agregar contactos.
 * Eliminar contactos.
